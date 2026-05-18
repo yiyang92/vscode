@@ -60,7 +60,7 @@ const hasGit = (() => {
 	teardown(function () {
 		client.close();
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true });
+			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 		}
 	});
 

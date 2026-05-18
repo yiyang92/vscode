@@ -54,7 +54,7 @@ suite('AgentHostGitService - getSessionGitState (real git)', () => {
 
 	teardown(() => {
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true });
+			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 		}
 	});
 
@@ -157,7 +157,7 @@ suite('AgentHostGitService - computeSessionFileDiffs (real git)', () => {
 
 	teardown(() => {
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true });
+			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 		}
 	});
 
@@ -321,7 +321,7 @@ suite('AgentHostGitService - worktree helpers (real git)', () => {
 
 	teardown(() => {
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true });
+			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 		}
 	});
 
