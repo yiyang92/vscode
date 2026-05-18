@@ -54,7 +54,7 @@ suite('AgentHostGitService - getSessionGitState (real git)', () => {
 
 	teardown(() => {
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+			try { rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* best-effort temp cleanup; Windows can briefly hold git handles */ }
 		}
 	});
 
@@ -157,7 +157,7 @@ suite('AgentHostGitService - computeSessionFileDiffs (real git)', () => {
 
 	teardown(() => {
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+			try { rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* best-effort temp cleanup; Windows can briefly hold git handles */ }
 		}
 	});
 
@@ -321,7 +321,7 @@ suite('AgentHostGitService - worktree helpers (real git)', () => {
 
 	teardown(() => {
 		if (tmpRoot) {
-			rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+			try { rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* best-effort temp cleanup; Windows can briefly hold git handles */ }
 		}
 	});
 
